@@ -1,0 +1,64 @@
+name = "venule-html"
+version = "0.1.0"
+about = "HTML for Venule: colours, a language server, Emmet and tags that close themselves"
+api = 1
+
+# The only programs main.lua may run.
+programs = ["open", "xdg-open"]
+
+# A project is the nearest folder with one of these. The tools come first, as a package of a
+# workspace may leave them to the folder above.
+root = [
+  "node_modules/.bin/prettier", "node_modules/.bin/biome", "node_modules/.bin/eslint", "pnpm-workspace.yaml",
+  "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb", ".git",
+]
+
+[[language]]
+name = "html"
+files = ["*.html", "*.htm", "*.xhtml"]
+syntax = "syntax/html.toml"
+ink = "peach"
+comment = "<!-- -->"
+tags = true
+
+[[server]]
+name = "html"
+program = "vscode-html-language-server"
+args = ["--stdio"]
+languages = { html = "html" }
+root = [
+  "pnpm-workspace.yaml", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb", "package-lock.json", "package.json",
+  "tsconfig.json", "jsconfig.json", ".git",
+]
+install = "npm install -g vscode-langservers-extracted"
+options = { provideFormatter = true, embeddedLanguages = { css = true, javascript = true }, configurationSection = ["html", "css", "javascript"] }
+settings = { html = { validate = { scripts = true, styles = true }, hover = { documentation = true, references = true } }, css = { validate = true }, javascript = { validate = { enable = true } } }
+
+[[formatter]]
+program = "node_modules/.bin/prettier"
+args = ["--stdin-filepath", "{file}"]
+languages = ["html"]
+config = ["node_modules/.bin/prettier"]
+
+[[command]]
+title = "Expand the Emmet abbreviation here"
+name = "emmet"
+menu = "ae"
+hint = "expand Emmet"
+languages = ["html", ".vue", ".blade.php", ".svelte", ".astro"]
+run = "expand"
+
+[[command]]
+title = "Go to the rule for the class here"
+menu = "aj"
+hint = "rule of class"
+languages = ["html", ".blade.php"]
+run = "rule"
+
+[[command]]
+title = "Open this page in the browser"
+name = "browse"
+menu = "ao"
+hint = "open in browser"
+languages = ["html"]
+run = "browse"

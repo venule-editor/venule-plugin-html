@@ -1,0 +1,85 @@
+[[test]]
+name = "elements in elements, with numbers"
+open = "a.html:2"
+keys = "A<Esc> ae"
+files = { "a.html" = "<main>\n  ul.menu>li#i$*2>a{Item $$}\n</main>\n" }
+[test.expect]
+text = """
+<main>
+  <ul class="menu">
+    <li id="i1"><a href="">Item 01</a></li>
+    <li id="i2"><a href="">Item 02</a></li>
+  </ul>
+</main>
+"""
+cursor = "3:26"
+
+[[test]]
+name = "beside, back up, groups and names that follow from where they are"
+open = "a.html"
+keys = " ae"
+files = { "a.html" = "(header>h1{Hi})+.box>p>.x^^footer+table>.row*2>.cell\n" }
+[test.expect]
+text = """
+<header>
+  <h1>Hi</h1>
+</header>
+<div class="box">
+  <p><span class="x"></span></p>
+</div>
+<footer></footer>
+<table>
+  <tr class="row">
+    <td class="cell"></td>
+  </tr>
+  <tr class="row">
+    <td class="cell"></td>
+  </tr>
+</table>
+"""
+
+[[test]]
+name = "attributes, and the ones that are always there"
+open = "a.html"
+keys = " ae"
+files = { "a.html" = "input:email[name=mail required]+img[alt='a b']+btn.a.b{Go}\n" }
+[test.expect]
+text = """
+<input type="email" name="mail" id="" required="">
+<img src="" alt="a b">
+<button type="button" class="a b">Go</button>
+"""
+
+[[test]]
+name = "numbers backwards and from another one"
+open = "a.html"
+keys = " ae"
+files = { "a.html" = "i{$@-}*3+b{$$@9}*2\n" }
+[test.expect]
+text = "<i>3</i>\n<i>2</i>\n<i>1</i>\n<b>09</b>\n<b>10</b>\n"
+
+[[test]]
+name = "after a tag, and typed right there"
+open = "a.html"
+keys = "A<lt>p>em.x<Esc> ae"
+files = { "a.html" = "\n" }
+[test.expect]
+text = "<p><em class=\"x\"></em></p>\n"
+cursor = "1:18"
+
+[[test]]
+name = "what cannot be read says why and changes nothing"
+open = "a.html"
+keys = " ae"
+files = { "a.html" = "ul>(li\n" }
+[test.expect]
+text = "ul>(li\n"
+message = "“(” is never closed"
+
+[[test]]
+name = "a whole page"
+open = "a.html"
+keys = "i!<Esc> ae"
+files = { "a.html" = "" }
+[test.expect]
+cursor = "6:10"

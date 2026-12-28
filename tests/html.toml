@@ -1,0 +1,45 @@
+[[test]]
+name = "from a class to its rule"
+open = "a.html"
+keys = "fc;;; aj"
+files = { "a.html" = "<p class=\"a card\">\n", "css/a.css" = ".cards {}\n.x .card:hover {}\n" }
+[test.expect]
+file = "css/a.css"
+cursor = "2:4"
+
+[[test]]
+name = "more than one rule makes a list"
+open = "a.html"
+keys = "fm aj"
+files = { "a.html" = "<p class=\"md:flex\">\n", "a.css" = ".md\\:flex {}\n", "b.scss" = ".a { .md\\:flex { top: 0 } }\n" }
+[test.expect]
+list = ["a.css:1", "b.scss:1"]
+
+[[test]]
+name = "opens in the browser"
+open = "a.html"
+keys = " ao"
+files = { "a.html" = "<p>\n" }
+[[test.runs]]
+command = "open a.html"
+code = 1
+[[test.runs]]
+command = "xdg-open a.html"
+[test.expect]
+file = "a.html"
+
+[[test]]
+name = "tags close themselves, but not in code"
+open = "a.html"
+keys = "i<lt>ul class=\"a\"><Enter><lt>li>x<Esc>jo<lt>script><Enter>if (a <lt> b && c > d)"
+files = { "a.html" = "" }
+[test.expect]
+text = "<ul class=\"a\">\n  <li>x</li>\n</ul>\n<script>\nif (a < b && c > d)\n"
+
+[[test]]
+name = "comments follow the language"
+open = "a.html"
+keys = "gcjjgcjjjgc"
+files = { "a.html" = "<p>\n<script>\na()\n</script>\n<style>\np {}\n</style>\n" }
+[test.expect]
+text = "<!-- <p> -->\n<script>\n// a()\n</script>\n<style>\n/* p {} */\n</style>\n"
